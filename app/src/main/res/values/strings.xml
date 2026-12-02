@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">DogApp</string>
+    <string name="Cd_huella"> Ingresar con Huella digital</string>
+    <string name="home_titulo">Administrador de Citas</string>
+    <string name="cd_imagen_mascota">Foto de la mascota</string>
+    <string name="titulo_nueva_cita">Nueva Cita</string>
+    <string name="hint_nombre_mascota">Nombre de la Mascota</string>
+    <string name="hint_raza">Raza</string>
+    <string name="hint_nombre_propietario">Nombre del Propietario</string>
+    <string name="hint_telefono">Teléfono</string>
+    <string name="btn_guardar_cita">Guardar Cita</string>
+    <string name="error_selecciona_sintoma">Selecciona un síntoma</string>
+
+
+    <!-- TODO: de biometria  -->
+    <string name="biometria_titulo">Autenticación con Biometría</string>
+    <string name="biometria_subtitulo">Ingrese su huella digital</string>
+    <string name="biometria_cancelar">Cancelar</string>
+    <string name="biometria_sin_sensor">Este dispositivo no tiene lector de huella</string>
+    <string name="biometria_no_disponible">El lector de huella no está disponible</string>
+    <string name="biometria_sin_huellas">Registra una huella en los ajustes del celular</string>
+
+    <string-array name="lista_sintomas">
+        <item>Síntomas</item>
+        <item>Solo duerme</item>
+        <item>No come</item>
+        <item>Fractura extremidad</item>
+        <item>Tiene pulgas</item>
+        <item>Tiene garrapatas</item>
+        <item>Bota demasiado pelo</item>
+    </string-array>
+
+    <string name="regresar">Regresar</string>
+    <string name="eliminar_cita">Eliminar Cita</string>
+    <string name="editar_cita">Editar Cita</string>
+</resources>
