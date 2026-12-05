@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "313310658426",
+    "project_id": "dogapp-mp2",
+    "storage_bucket": "dogapp-mp2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:313310658426:android:a074e5c80eea8fca31a0c3",
+        "android_client_info": {
+          "package_name": "cl.tuapp.dogapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzDAQmXWLMXJzbNVJBxam8wYcJSyKf9Yk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
