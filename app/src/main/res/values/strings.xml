@@ -33,4 +33,6 @@
     <string name="regresar">Regresar</string>
     <string name="eliminar_cita">Eliminar Cita</string>
     <string name="editar_cita">Editar Cita</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
