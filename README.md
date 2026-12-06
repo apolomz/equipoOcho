@@ -6,7 +6,7 @@ Aplicación móvil Android desarrollada en Kotlin para la administración y regi
 
 ## Integrantes
 * Juan Jose Majin Montilla - 2040177
-* James Calero Hurtado - 224361
+* James Calero Hurtado - 2243461
 * Jhoan Sebastian Fernandez Velasquez - 2222772
 * Juan Pablo Charry Ramirez - 2040579
 
