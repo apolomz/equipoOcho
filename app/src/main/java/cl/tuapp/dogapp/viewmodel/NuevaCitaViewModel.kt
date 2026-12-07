@@ -24,11 +24,14 @@ class NuevaCitaViewModel @Inject constructor(
     private val _cargando = MutableLiveData<Boolean>()
     val cargando: LiveData<Boolean> = _cargando
 
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
     init {
         cargarRazas()
     }
 
-    private fun cargarRazas() {
+    fun cargarRazas() {
         viewModelScope.launch {
             _razas.value = repository.obtenerRazas()
         }
@@ -43,18 +46,24 @@ class NuevaCitaViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             _cargando.value = true
-            val imagenUrl = repository.obtenerImagenPorRaza(raza)
-            val nuevaCita = Cita(
-                nombreMascota = nombreMascota.trim(),
-                raza = raza.trim(),
-                nombrePropietario = nombrePropietario.trim(),
-                telefono = telefono.trim(),
-                sintoma = sintoma,
-                urlImagen = imagenUrl
-            )
-            repository.insertar(nuevaCita)
-            _cargando.value = false
-            _citaGuardada.value = true
+            _error.value = null
+            try {
+                val imagenUrl = repository.obtenerImagenPorRaza(raza)
+                val nuevaCita = Cita(
+                    nombreMascota = nombreMascota.trim(),
+                    raza = raza.trim(),
+                    nombrePropietario = nombrePropietario.trim(),
+                    telefono = telefono.trim(),
+                    sintoma = sintoma,
+                    urlImagen = imagenUrl
+                )
+                repository.insertar(nuevaCita)
+                _citaGuardada.value = true
+            } catch (e: Exception) {
+                _error.value = e.message ?: "Error al guardar la cita en Firestore"
+            } finally {
+                _cargando.value = false
+            }
         }
     }
 }
