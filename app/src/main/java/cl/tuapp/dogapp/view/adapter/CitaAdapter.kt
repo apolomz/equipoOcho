@@ -25,7 +25,7 @@ class CitaAdapter(
         fun bind(cita: Cita, onClick: (Cita) -> Unit) {
             binding.tvNombreMascota.text = cita.nombreMascota
             binding.tvSintoma.text = cita.sintoma
-            binding.tvTurno.text = "#${cita.id}"
+            binding.tvTurno.text = "#${cita.idDocumento}"
 
             //  La URL la guarda la HU 3.0 con la API de dog.ceo; mientras no haya, se ve el perro de la app
             Glide.with(binding.ivMascota)
@@ -49,7 +49,7 @@ class CitaAdapter(
 
     // Compara listas para refrescar solo lo que cambió
     object CitaDiff : DiffUtil.ItemCallback<Cita>() {
-        override fun areItemsTheSame(oldItem: Cita, newItem: Cita) = oldItem.id == newItem.id
+        override fun areItemsTheSame(oldItem: Cita, newItem: Cita) = oldItem.idDocumento == newItem.idDocumento
         override fun areContentsTheSame(oldItem: Cita, newItem: Cita) = oldItem == newItem
     }
 

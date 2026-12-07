@@ -1,5 +1,7 @@
 package cl.tuapp.dogapp.di
 
+import cl.tuapp.dogapp.data.DogApiService
+import cl.tuapp.dogapp.data.RetrofitClient
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
@@ -10,7 +12,8 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object FirebaseModule{
+object AppModule {
+
     @Provides
     @Singleton
     fun provideFirebaseAuth(): FirebaseAuth = FirebaseAuth.getInstance()
@@ -18,4 +21,8 @@ object FirebaseModule{
     @Provides
     @Singleton
     fun provideFirebaseFirestore(): FirebaseFirestore = FirebaseFirestore.getInstance()
+
+    @Provides
+    @Singleton
+    fun provideDogApiService(): DogApiService = RetrofitClient.apiService
 }

@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">DogApp</string>
-    <string name="Cd_huella"> Ingresar con Huella digital</string>
     <string name="home_titulo">Administrador de Citas</string>
     <string name="cd_imagen_mascota">Foto de la mascota</string>
     <string name="titulo_nueva_cita">Nueva Cita</string>
