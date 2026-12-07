@@ -1,17 +1,19 @@
 package cl.tuapp.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.repository.CitaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class NuevaCitaViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = CitaRepository(application)
+@HiltViewModel
+class NuevaCitaViewModel @Inject constructor(
+    private val repository: CitaRepository
+) : ViewModel() {
 
     private val _razas = MutableLiveData<List<String>>()
     val razas: LiveData<List<String>> = _razas

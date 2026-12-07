@@ -15,7 +15,9 @@ import cl.tuapp.dogapp.R
 import cl.tuapp.dogapp.databinding.FragmentNuevaCitaBinding
 import cl.tuapp.dogapp.utils.Constants
 import cl.tuapp.dogapp.viewmodel.NuevaCitaViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class Fragment_nueva_cita : Fragment() {
 
     private var _binding: FragmentNuevaCitaBinding? = null

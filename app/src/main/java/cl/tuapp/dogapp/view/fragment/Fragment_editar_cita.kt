@@ -17,7 +17,9 @@ import cl.tuapp.dogapp.R
 import cl.tuapp.dogapp.databinding.FragmentEditarCitaBinding
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.viewmodel.EditarCitaViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class Fragment_editar_cita : Fragment() {
 
     private var _binding: FragmentEditarCitaBinding? = null
@@ -40,8 +42,8 @@ class Fragment_editar_cita : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val idCita = arguments?.getInt("idCita") ?: -1
-        if (idCita == -1) {
+        val idCita = arguments?.getString("idCita").orEmpty()
+        if (idCita.isBlank()) {
             Toast.makeText(requireContext(), "No se recibió la cita", Toast.LENGTH_SHORT).show()
             findNavController().popBackStack()
             return
@@ -80,7 +82,7 @@ class Fragment_editar_cita : Fragment() {
         binding.btnEditarCita.iconTint = ColorStateList.valueOf(colorContenido)
     }
 
-    private fun configurarObservadores(idCita: Int) {
+    private fun configurarObservadores(idCita: String) {
         // Criterio 3: Lista de razas para autocompletar desde 2 letras
         viewModel.razas.observe(viewLifecycleOwner) { listaRazas ->
             val adapter = ArrayAdapter(
