@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.addCallback
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -13,9 +12,10 @@ import cl.tuapp.dogapp.R
 import cl.tuapp.dogapp.databinding.FragmentHomeBinding
 import cl.tuapp.dogapp.view.adapter.CitaAdapter
 import cl.tuapp.dogapp.viewmodel.CitaViewModel
-
+import dagger.hilt.android.AndroidEntryPoint
 
 /** HU 2.0 - Home Administrador de Citas (SCRUM-6) */
+@AndroidEntryPoint
 class Fragment_home : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     private val citaViewModel: CitaViewModel by viewModels()
@@ -47,8 +47,12 @@ class Fragment_home : Fragment() {
     // Criterio 3 y 5: lista con su adapter; al tocar una cita va al detalle (HU 4.0)
     private fun configurarLista(){
         citaAdapter= CitaAdapter{ cita ->
-            findNavController().navigate( R.id.action_fragment_home_to_fragment_detalle_cita,
-                bundleOf("idCita" to cita.id)
+            val args = Bundle().apply {
+                putString("idCita", cita.idDocumento)
+            }
+            findNavController().navigate(
+                R.id.action_fragment_home_to_fragment_detalle_cita,
+                args
             )
         }
         binding.rvCitas.adapter = citaAdapter

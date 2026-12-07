@@ -1,21 +1,23 @@
 package cl.tuapp.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.repository.CitaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CitaViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = CitaRepository(application)
+@HiltViewModel
+class CitaViewModel @Inject constructor(
+    private val repository: CitaRepository
+) : ViewModel() {
 
     // HU 2.0: el Home observa esta lista
     val listaCitas: LiveData<List<Cita>> = repository.obtenerCitas()
 
-    fun obtenerCita(id: Int): LiveData<Cita> = repository.obtenerCita(id)
+    fun obtenerCita(idDocumento: String): LiveData<Cita?> = repository.obtenerCita(idDocumento)
 
     fun insertarCita(cita: Cita) {
         viewModelScope.launch { repository.insertar(cita) }

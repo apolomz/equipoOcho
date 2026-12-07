@@ -66,7 +66,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- Lista de citas (Room) -->
+        <!-- Lista de citas -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvCitas"
             android:layout_width="0dp"

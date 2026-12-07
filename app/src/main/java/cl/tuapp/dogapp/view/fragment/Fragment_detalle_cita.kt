@@ -12,11 +12,13 @@ import cl.tuapp.dogapp.databinding.FragmentDetalleCitaBinding
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.viewmodel.CitaViewModel
 import com.bumptech.glide.Glide
+import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * HU 4.0 - Detalle de Cita (SCRUM-8)
  * Muestra el detalle de la cita y permite editarla o eliminarla.
  */
+@AndroidEntryPoint
 class Fragment_detalle_cita : Fragment() {
 
     private var _binding: FragmentDetalleCitaBinding? = null
@@ -37,7 +39,7 @@ class Fragment_detalle_cita : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val idCita = arguments?.getInt("idCita") ?: return
+        val idCita = arguments?.getString("idCita") ?: return
 
         citaViewModel.obtenerCita(idCita).observe(viewLifecycleOwner) { cita ->
             if (cita != null) {
@@ -51,7 +53,7 @@ class Fragment_detalle_cita : Fragment() {
 
     private fun mostrarDatos(cita: Cita) {
         binding.tvToolbarTitle.text = cita.nombreMascota
-        binding.tvTurno.text = "#${cita.id}"
+        binding.tvTurno.text = "#${cita.idDocumento}"
         binding.tvRaza.text = cita.raza
         binding.tvSintoma.text = cita.sintoma
         binding.tvPropietario.text = "Propietario: ${cita.nombrePropietario}"
@@ -79,7 +81,7 @@ class Fragment_detalle_cita : Fragment() {
         binding.fabEditar.setOnClickListener {
             citaActual?.let { cita ->
                 val argumentos = Bundle().apply {
-                    putInt("idCita", cita.id)
+                    putString("idCita", cita.idDocumento)
                 }
 
                 findNavController().navigate(
