@@ -53,13 +53,16 @@ class Fragment_nueva_cita : Fragment() {
     }
 
     private fun configurarValidacionCampos() {
+        binding.actvRaza.threshold = 2
+
         val validar = {
             val mascotaOk = !binding.etNombreMascota.text.isNullOrBlank()
             val razaOk = !binding.actvRaza.text.isNullOrBlank()
             val propietarioOk = !binding.etNombrePropietario.text.isNullOrBlank()
             val telefonoOk = !binding.etTelefono.text.isNullOrBlank()
 
-            val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk
+            val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk &&
+                    (viewModel.cargando.value != true)
             binding.btnGuardarCita.isEnabled = habilitar
 
             val colorTexto = if (habilitar) R.color.white else R.color.black
@@ -86,6 +89,12 @@ class Fragment_nueva_cita : Fragment() {
 
         viewModel.cargando.observe(viewLifecycleOwner) { estaCargando ->
             binding.btnGuardarCita.isEnabled = !estaCargando
+        }
+
+        viewModel.error.observe(viewLifecycleOwner) { mensajeError ->
+            if (!mensajeError.isNullOrBlank()) {
+                Toast.makeText(requireContext(), mensajeError, Toast.LENGTH_SHORT).show()
+            }
         }
 
         viewModel.citaGuardada.observe(viewLifecycleOwner) { guardada ->
