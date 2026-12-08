@@ -58,6 +58,8 @@ class Fragment_editar_cita : Fragment() {
     }
 
     private fun configurarValidacionCampos() {
+        binding.actvRaza.threshold = 2
+
         binding.etNombreMascota.addTextChangedListener { validarFormulario() }
         binding.actvRaza.addTextChangedListener { validarFormulario() }
         binding.etNombrePropietario.addTextChangedListener { validarFormulario() }
@@ -70,7 +72,8 @@ class Fragment_editar_cita : Fragment() {
         val propietarioOk = !binding.etNombrePropietario.text.isNullOrBlank()
         val telefonoOk = !binding.etTelefono.text.isNullOrBlank()
 
-        val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk
+        val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk &&
+                (viewModel.cargando.value != true)
         binding.btnEditarCita.isEnabled = habilitar
 
         // Criterio 7: Texto e ícono blancos cuando los 4 campos están llenos
@@ -106,12 +109,18 @@ class Fragment_editar_cita : Fragment() {
             }
         }
 
-        // Bloquear botón mientras guarda en Room / consulta imagen
+        // Bloquear botón mientras actualiza en Firestore / consulta imagen
         viewModel.cargando.observe(viewLifecycleOwner) { estaCargando ->
             if (estaCargando) {
                 binding.btnEditarCita.isEnabled = false
             } else {
                 validarFormulario()
+            }
+        }
+
+        viewModel.error.observe(viewLifecycleOwner) { mensajeError ->
+            if (!mensajeError.isNullOrBlank()) {
+                Toast.makeText(requireContext(), mensajeError, Toast.LENGTH_SHORT).show()
             }
         }
 
