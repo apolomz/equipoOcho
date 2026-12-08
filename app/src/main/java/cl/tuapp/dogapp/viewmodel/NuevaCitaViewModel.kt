@@ -48,10 +48,11 @@ class NuevaCitaViewModel @Inject constructor(
             _cargando.value = true
             _error.value = null
             try {
-                val imagenUrl = repository.obtenerImagenPorRaza(raza)
+                val razaLimpia = raza.trim()
+                val imagenUrl = repository.obtenerImagenPorRaza(razaLimpia)
                 val nuevaCita = Cita(
                     nombreMascota = nombreMascota.trim(),
-                    raza = raza.trim(),
+                    raza = razaLimpia,
                     nombrePropietario = nombrePropietario.trim(),
                     telefono = telefono.trim(),
                     sintoma = sintoma,
