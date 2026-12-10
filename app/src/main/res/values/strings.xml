@@ -37,4 +37,5 @@
     <string name="editar_cita">Editar Cita</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="error_eliminar_cita">No se pudo eliminar la cita. Intenta de nuevo.</string>
 </resources>
