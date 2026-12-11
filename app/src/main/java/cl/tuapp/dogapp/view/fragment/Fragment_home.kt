@@ -45,10 +45,14 @@ class Fragment_home : Fragment() {
         }
     }
     // Criterio 3 y 5: lista con su adapter; al tocar una cita va al detalle (HU 4.0)
-    private fun configurarLista(){
-        citaAdapter= CitaAdapter{ cita ->
+    private fun configurarLista() {
+        citaAdapter = CitaAdapter { cita ->
+            val indice = citaViewModel.listaCitas.value
+                ?.indexOfFirst { it.idDocumento == cita.idDocumento } ?: -1
+
             val args = Bundle().apply {
                 putString("idCita", cita.idDocumento)
+                if (indice >= 0) putInt("numeroTurno", indice + 1)
             }
             findNavController().navigate(
                 R.id.action_fragment_home_to_fragment_detalle_cita,

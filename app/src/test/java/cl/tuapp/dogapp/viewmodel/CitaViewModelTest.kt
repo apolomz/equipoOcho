@@ -160,4 +160,34 @@ class CitaViewModelTest {
         verify(observerEstado).onChanged(CitaViewModel.EstadoBorrado.ERROR)
         assertEquals(CitaViewModel.EstadoBorrado.ERROR, viewModel.estadoBorrado.value)
     }
+    @Test
+    fun `reconocerErrorBorrado reinicia el estado a LISTO cuando estaba en ERROR`() = runTest {
+        // Arrange
+        val cita = Cita(idDocumento = "1", nombreMascota = "Fido")
+        `when`(repository.eliminar(cita)).thenThrow(RuntimeException("Error en Firebase simulado"))
+
+        viewModel.eliminarCita(cita)
+        advanceUntilIdle()
+        assertEquals(CitaViewModel.EstadoBorrado.ERROR, viewModel.estadoBorrado.value)
+
+        // Act
+        viewModel.reconocerErrorBorrado()
+
+        // Assert
+        assertEquals(CitaViewModel.EstadoBorrado.LISTO, viewModel.estadoBorrado.value)
+    }
+
+    @Test
+    fun `eliminarCita no ejecuta borrado si el idDocumento esta vacio`() = runTest {
+        // Arrange
+        val citaSinId = Cita(idDocumento = "", nombreMascota = "Fido")
+
+        // Act
+        viewModel.eliminarCita(citaSinId)
+        advanceUntilIdle()
+
+        // Assert
+        verify(repository, times(0)).eliminar(citaSinId)
+        assertEquals(CitaViewModel.EstadoBorrado.LISTO, viewModel.estadoBorrado.value)
+    }
 }
