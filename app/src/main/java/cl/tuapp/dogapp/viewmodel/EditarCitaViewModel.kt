@@ -24,11 +24,14 @@ class EditarCitaViewModel @Inject constructor(
     private val _cargando = MutableLiveData<Boolean>()
     val cargando: LiveData<Boolean> = _cargando
 
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
     init {
         cargarRazas()
     }
 
-    private fun cargarRazas() {
+    fun cargarRazas() {
         viewModelScope.launch {
             _razas.value = repository.obtenerRazas()
         }
@@ -47,26 +50,31 @@ class EditarCitaViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             _cargando.value = true
+            _error.value = null
+            try {
+                val razaLimpia = raza.trim()
+                // Si el usuario cambió la raza, buscamos una imagen nueva; si no, conservamos la actual
+                val nuevaUrlImagen = if (!razaLimpia.equals(citaOriginal.raza.trim(), ignoreCase = true)) {
+                    repository.obtenerImagenPorRaza(razaLimpia)
+                } else {
+                    citaOriginal.urlImagen
+                }
 
-            val razaLimpia = raza.trim()
-            // Si el usuario cambió la raza, buscamos una imagen nueva; si no, conservamos la actual
-            val nuevaUrlImagen = if (!razaLimpia.equals(citaOriginal.raza, ignoreCase = true)) {
-                repository.obtenerImagenPorRaza(razaLimpia)
-            } else {
-                citaOriginal.urlImagen
+                val citaEditada = citaOriginal.copy(
+                    nombreMascota = nombreMascota.trim(),
+                    raza = razaLimpia,
+                    nombrePropietario = nombrePropietario.trim(),
+                    telefono = telefono.trim(),
+                    urlImagen = nuevaUrlImagen
+                )
+
+                repository.actualizar(citaEditada)
+                _citaActualizada.value = true
+            } catch (e: Exception) {
+                _error.value = e.message ?: "Error al actualizar la cita en Firestore"
+            } finally {
+                _cargando.value = false
             }
-
-            val citaEditada = citaOriginal.copy(
-                nombreMascota = nombreMascota.trim(),
-                raza = razaLimpia,
-                nombrePropietario = nombrePropietario.trim(),
-                telefono = telefono.trim(),
-                urlImagen = nuevaUrlImagen
-            )
-
-            repository.actualizar(citaEditada)
-            _cargando.value = false
-            _citaActualizada.value = true
         }
     }
 }
