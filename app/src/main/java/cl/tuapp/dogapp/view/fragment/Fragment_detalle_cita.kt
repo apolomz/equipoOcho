@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -11,11 +12,12 @@ import cl.tuapp.dogapp.R
 import cl.tuapp.dogapp.databinding.FragmentDetalleCitaBinding
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.viewmodel.CitaViewModel
+import cl.tuapp.dogapp.viewmodel.CitaViewModel.EstadoBorrado
 import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
- * HU 4.0 - Detalle de Cita (SCRUM-8)
+ * HU 4.0 - Detalle de Cita (SCRUM-16)
  * Muestra el detalle de la cita y permite editarla o eliminarla.
  */
 @AndroidEntryPoint
@@ -42,13 +44,24 @@ class Fragment_detalle_cita : Fragment() {
         val idCita = arguments?.getString("idCita") ?: return
 
         citaViewModel.obtenerCita(idCita).observe(viewLifecycleOwner) { cita ->
-            if (cita != null) {
-                citaActual = cita
-                mostrarDatos(cita)
-            }
+            citaActual = cita
+            cita?.let(::mostrarDatos)
+            actualizarBotones()
         }
 
         configurarBotones()
+        actualizarBotones()
+        citaViewModel.estadoBorrado.observe(viewLifecycleOwner) { estado ->
+            actualizarBotones()
+            when (estado) {
+                EstadoBorrado.ELIMINADA -> findNavController().popBackStack(R.id.fragment_home, false)
+                EstadoBorrado.ERROR -> {
+                    Toast.makeText(requireContext(), R.string.error_eliminar_cita, Toast.LENGTH_SHORT).show()
+                    citaViewModel.reconocerErrorBorrado()
+                }
+                else -> Unit
+            }
+        }
     }
 
     private fun mostrarDatos(cita: Cita) {
@@ -72,10 +85,7 @@ class Fragment_detalle_cita : Fragment() {
         }
 
         binding.fabEliminar.setOnClickListener {
-            citaActual?.let { cita ->
-                citaViewModel.eliminarCita(cita)
-                findNavController().popBackStack()
-            }
+            citaActual?.let(citaViewModel::eliminarCita)
         }
 
         binding.fabEditar.setOnClickListener {
@@ -90,6 +100,13 @@ class Fragment_detalle_cita : Fragment() {
                 )
             }
         }
+    }
+
+    private fun actualizarBotones() {
+        val puedeModificar =
+            citaActual != null && citaViewModel.estadoBorrado.value == EstadoBorrado.LISTO
+        binding.fabEliminar.isEnabled = puedeModificar
+        binding.fabEditar.isEnabled = puedeModificar
     }
 
     override fun onDestroyView() {

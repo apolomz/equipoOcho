@@ -1,11 +1,13 @@
 package cl.tuapp.dogapp.viewmodel
 
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cl.tuapp.dogapp.model.Cita
 import cl.tuapp.dogapp.repository.CitaRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -27,7 +29,29 @@ class CitaViewModel @Inject constructor(
         viewModelScope.launch { repository.actualizar(cita) }
     }
 
+    enum class EstadoBorrado { LISTO, ELIMINANDO, ELIMINADA, ERROR }
+
+    private val _estadoBorrado = MutableLiveData(EstadoBorrado.LISTO)
+    val estadoBorrado: LiveData<EstadoBorrado> = _estadoBorrado
+
     fun eliminarCita(cita: Cita) {
-        viewModelScope.launch { repository.eliminar(cita) }
+        if (_estadoBorrado.value != EstadoBorrado.LISTO || cita.idDocumento.isBlank()) return
+        _estadoBorrado.value = EstadoBorrado.ELIMINANDO
+        viewModelScope.launch {
+            try {
+                repository.eliminar(cita)
+                _estadoBorrado.value = EstadoBorrado.ELIMINADA
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _estadoBorrado.value = EstadoBorrado.ERROR
+            }
+        }
+    }
+
+    fun reconocerErrorBorrado() {
+        if (_estadoBorrado.value == EstadoBorrado.ERROR) {
+            _estadoBorrado.value = EstadoBorrado.LISTO
+        }
     }
 }
