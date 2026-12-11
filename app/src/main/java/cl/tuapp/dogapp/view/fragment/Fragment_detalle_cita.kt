@@ -42,10 +42,11 @@ class Fragment_detalle_cita : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val idCita = arguments?.getString("idCita") ?: return
+        val numeroTurno = arguments?.getInt("numeroTurno", 0) ?: 0
 
         citaViewModel.obtenerCita(idCita).observe(viewLifecycleOwner) { cita ->
             citaActual = cita
-            cita?.let(::mostrarDatos)
+            cita?.let { mostrarDatos(it, numeroTurno) }
             actualizarBotones()
         }
 
@@ -64,9 +65,13 @@ class Fragment_detalle_cita : Fragment() {
         }
     }
 
-    private fun mostrarDatos(cita: Cita) {
+    private fun mostrarDatos(cita: Cita, numeroTurno: Int) {
         binding.tvToolbarTitle.text = cita.nombreMascota
-        binding.tvTurno.text = "#${cita.idDocumento}"
+        binding.tvTurno.text = if (numeroTurno > 0) {
+            "# $numeroTurno"
+        } else {
+            "# ${cita.idDocumento.takeLast(4).uppercase()}"
+        }
         binding.tvRaza.text = cita.raza
         binding.tvSintoma.text = cita.sintoma
         binding.tvPropietario.text = "Propietario: ${cita.nombrePropietario}"
