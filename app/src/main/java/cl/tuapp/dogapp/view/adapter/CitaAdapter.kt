@@ -22,10 +22,10 @@ class CitaAdapter(
 
     class CitaViewHolder(private val binding: ItemCitaBinding) :
             RecyclerView.ViewHolder(binding.root) {
-        fun bind(cita: Cita, onClick: (Cita) -> Unit) {
+        fun bind(cita: Cita, posicion: Int, onClick: (Cita) -> Unit) {
             binding.tvNombreMascota.text = cita.nombreMascota
             binding.tvSintoma.text = cita.sintoma
-            binding.tvTurno.text = "#${cita.idDocumento}"
+            binding.tvTurno.text = "# ${posicion + 1}"
 
             //  La URL la guarda la HU 3.0 con la API de dog.ceo; mientras no haya, se ve el perro de la app
             Glide.with(binding.ivMascota)
@@ -44,7 +44,7 @@ class CitaAdapter(
     }
 
     override fun onBindViewHolder(holder: CitaViewHolder, position: Int) {
-        holder.bind(getItem(position), onClick)
+        holder.bind(getItem(position), position, onClick)
     }
 
     // Compara listas para refrescar solo lo que cambió
