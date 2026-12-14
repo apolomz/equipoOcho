@@ -1,6 +1,5 @@
 package cl.tuapp.dogapp.view.fragment
 
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.method.DigitsKeyListener
 import android.view.LayoutInflater
@@ -76,13 +75,12 @@ class Fragment_editar_cita : Fragment() {
                 (viewModel.cargando.value != true)
         binding.btnEditarCita.isEnabled = habilitar
 
-        // Criterio 7: Texto e ícono blancos cuando los 4 campos están llenos
+        // Criterio 7: Texto blanco cuando los 4 campos están llenos
         val colorContenido = ContextCompat.getColor(
             requireContext(),
             if (habilitar) R.color.white else R.color.black
         )
         binding.btnEditarCita.setTextColor(colorContenido)
-        binding.btnEditarCita.iconTint = ColorStateList.valueOf(colorContenido)
     }
 
     private fun configurarObservadores(idCita: String) {

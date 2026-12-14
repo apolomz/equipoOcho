@@ -74,6 +74,7 @@ class LoginViewModelTest {
         verify(authRepository).login("ana@test.com", "123456")
     }
     // ---------- registrar ----------
+    @Test
     fun `registro exitoso cambia el estado a Exito`() = runTest {
         whenever(authRepository.registrar("nuevo@test.com", "123456")).thenReturn(true)
 
