@@ -55,26 +55,26 @@ class Fragment_nueva_cita : Fragment() {
     private fun configurarValidacionCampos() {
         binding.actvRaza.threshold = 2
 
-        val validar = {
-            val mascotaOk = !binding.etNombreMascota.text.isNullOrBlank()
-            val razaOk = !binding.actvRaza.text.isNullOrBlank()
-            val propietarioOk = !binding.etNombrePropietario.text.isNullOrBlank()
-            val telefonoOk = !binding.etTelefono.text.isNullOrBlank()
-
-            val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk &&
-                    (viewModel.cargando.value != true)
-            binding.btnGuardarCita.isEnabled = habilitar
-
-            val colorTexto = if (habilitar) R.color.white else R.color.black
-            binding.btnGuardarCita.setTextColor(
-                ContextCompat.getColor(requireContext(), colorTexto)
-            )
-        }
-
         binding.etNombreMascota.addTextChangedListener { validar() }
         binding.actvRaza.addTextChangedListener { validar() }
         binding.etNombrePropietario.addTextChangedListener { validar() }
         binding.etTelefono.addTextChangedListener { validar() }
+    }
+
+    private fun validar() {
+        val mascotaOk = !binding.etNombreMascota.text.isNullOrBlank()
+        val razaOk = !binding.actvRaza.text.isNullOrBlank()
+        val propietarioOk = !binding.etNombrePropietario.text.isNullOrBlank()
+        val telefonoOk = !binding.etTelefono.text.isNullOrBlank()
+
+        val habilitar = mascotaOk && razaOk && propietarioOk && telefonoOk &&
+                (viewModel.cargando.value != true)
+        binding.btnGuardarCita.isEnabled = habilitar
+
+        val colorTexto = if (habilitar) R.color.white else R.color.black
+        binding.btnGuardarCita.setTextColor(
+            ContextCompat.getColor(requireContext(), colorTexto)
+        )
     }
 
     private fun configurarObservadores() {
@@ -88,7 +88,11 @@ class Fragment_nueva_cita : Fragment() {
         }
 
         viewModel.cargando.observe(viewLifecycleOwner) { estaCargando ->
-            binding.btnGuardarCita.isEnabled = !estaCargando
+            if (estaCargando) {
+                binding.btnGuardarCita.isEnabled = false
+            } else {
+                validar()
+            }
         }
 
         viewModel.error.observe(viewLifecycleOwner) { mensajeError ->

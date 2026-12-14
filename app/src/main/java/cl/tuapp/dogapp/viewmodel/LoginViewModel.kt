@@ -1,6 +1,5 @@
 package cl.tuapp.dogapp.viewmodel
 
-import android.provider.ContactsContract
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
